@@ -1,6 +1,6 @@
 # Virtual Team
 
-A development-agent plugin that turns Claude Code or Codex into a virtual development team. It provides a deliberate pipeline from idea to shipped code — with agents, commands, and skills that enforce TDD, contract-first development, and quality gates at every step.
+A development-agent plugin that turns Claude Code, Codex, or Google Antigravity into a virtual development team. It provides a deliberate pipeline from idea to shipped code — with agents, commands, and skills that enforce TDD, contract-first development, and quality gates at every step.
 
 ## Supported hosts
 
@@ -8,6 +8,7 @@ A development-agent plugin that turns Claude Code or Codex into a virtual develo
 |---|---|---|
 | Claude Code | Slash commands, skills, agents, and hooks | Native |
 | Codex | Plugin manifest, workflow skills, shared skills, and subagent adaptation | Native |
+| Antigravity | Plugin manifest, `rules/AGENTS.md`, `hooks.json`, workflow skills, and subagent/`run_workflow` adaptation | Native |
 
 ## Getting Started with Claude Code
 
@@ -66,6 +67,24 @@ Use virtual-team:workflow-status to summarize current work.
 ```
 
 Codex loads the same canonical workflow specifications used by Claude Code. The `workflow-*` adapters under `skills/` translate command invocation, tools, subagents, and permission boundaries without duplicating workflow logic. See [Codex installation](.codex/INSTALL.md) for migration from the previous symlink installation.
+
+## Getting Started with Antigravity
+
+Install the plugin directly from this repository using the Antigravity CLI (`agy`):
+
+```bash
+agy plugin install https://github.com/ovargas/virtual-team
+```
+
+Or register a local checkout in your project's `.agents/plugins.json` (pointing to the parent directory containing `virtual-team`). Antigravity loads:
+
+- `.antigravity-plugin/plugin.json` — native Antigravity plugin manifest
+- `rules/AGENTS.md` — always-on behavioral rules and host-adaptation routing
+- `hooks.json` — `SessionStart` hook injecting `skill-awareness` via `hooks/session-start`
+- `skills/` — all shared behavioral/domain skills plus `workflow-*` slash-command skills
+- `skills/antigravity-host-adaptation.md` — tool, worktree, `invoke_subagent`, and `run_workflow` adaptation guide
+
+> **Note on `agy plugin validate`:** Because `agents/*.md` uses Claude Code model tiers (`sonnet`/`opus`), Antigravity's loader skips those 9 files at startup and loads all 51 skills, `rules/AGENTS.md`, and `hooks.json`. Per `skills/antigravity-host-adaptation.md`, Antigravity reads `agents/*.md` as role specifications and dispatches them via `define_subagent`, `invoke_subagent`, or `run_workflow`.
 
 ### Working with an existing codebase?
 
@@ -299,5 +318,8 @@ agents/         — 9 specialized sub-agents (read-only)
 hooks/          — Automatic enforcement (SessionStart, PreToolUse)
 examples/       — CLAUDE.md templates for hub and service repos
 tests/          — Structural validation (frontmatter, references)
-.codex-plugin/  — Codex plugin manifest
+.codex-plugin/       — Codex plugin manifest
+.antigravity-plugin/ — Antigravity plugin manifest
+rules/AGENTS.md      — Antigravity always-on plugin rules
+hooks.json           — Antigravity root lifecycle hooks
 ```

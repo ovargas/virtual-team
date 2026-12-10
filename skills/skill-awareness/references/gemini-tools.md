@@ -1,5 +1,7 @@
 # Gemini CLI Tool Mapping
 
+> **Using Google Antigravity (`agy`) instead of Gemini CLI?** Read `skills/antigravity-host-adaptation.md` instead — Antigravity uses different tool names and supports subagents and `run_workflow`.
+
 Skills use Claude Code tool names. When you encounter these in a skill, use your platform equivalent:
 
 | Skill references | Gemini CLI equivalent |

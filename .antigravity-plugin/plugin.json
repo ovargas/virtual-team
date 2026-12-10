@@ -1,0 +1,17 @@
+{
+  "name": "virtual-team",
+  "displayName": "Virtual Team",
+  "description": "Virtual development team workflows for TDD, debugging, code review, backlog management, and structured delivery.",
+  "version": "1.11.0",
+  "author": {
+    "name": "Orlando Vargas",
+    "url": "https://github.com/ovargas"
+  },
+  "homepage": "https://github.com/ovargas/virtual-team",
+  "repository": "https://github.com/ovargas/virtual-team",
+  "suggestedPrompts": [
+    "Use virtual-team:workflow-start to initialize this repository.",
+    "Use virtual-team:workflow-flow to build a feature end-to-end.",
+    "Use virtual-team:workflow-status to summarize active work."
+  ]
+}
