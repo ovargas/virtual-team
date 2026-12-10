@@ -1,23 +1,25 @@
 # Virtual Team Plugin — Contributor Guide
 
-This is a multi-host development-agent plugin for Claude Code and Codex. It provides a virtual development team workflow: TDD, debugging, code review, backlog management, and proven workflow patterns.
+This is a multi-host development-agent plugin for Claude Code, Codex, and Antigravity. It provides a virtual development team workflow: TDD, debugging, code review, backlog management, and proven workflow patterns.
 
 ## Repository Structure
 
 ```
-commands/       — Slash commands (/flow, /implement, /commit, etc.)
-skills/         — Skills loaded by commands (TDD, git-practices, etc.)
-agents/         — Specialized sub-agents (pattern-finder, security-reviewer, etc.)
-hooks/          — Platform hook scripts (session-start, run-hook.cmd)
-examples/       — Example CLAUDE.md templates and stack-specific skills
-tests/          — Static validation tests (frontmatter, refs, commands)
-.claude-plugin/ — Claude Code plugin manifest
-.codex-plugin/  — Codex plugin manifest
-.codex/         — Codex installation and migration instructions
-skills/workflow-* — Thin Codex workflow adapters that load canonical commands
-.cursor-plugin/ — Cursor plugin manifest
-.opencode/      — OpenCode plugin adapter
-.codex/         — Codex installation instructions
+commands/            — Slash commands (/flow, /implement, /commit, etc.)
+skills/              — Skills loaded by commands (TDD, git-practices, etc.)
+agents/              — Specialized sub-agents (pattern-finder, security-reviewer, etc.)
+hooks/               — Platform hook scripts (session-start, run-hook.cmd)
+examples/            — Example CLAUDE.md templates and stack-specific skills
+tests/               — Static validation tests (frontmatter, refs, commands)
+.claude-plugin/      — Claude Code plugin manifest
+.codex-plugin/       — Codex plugin manifest
+.codex/              — Codex installation and migration instructions
+.antigravity-plugin/ — Antigravity plugin manifest
+rules/AGENTS.md      — Antigravity always-on plugin rules
+hooks.json           — Antigravity root lifecycle hooks
+skills/workflow-*    — Thin workflow adapters that load canonical commands
+.cursor-plugin/      — Cursor plugin manifest
+.opencode/           — OpenCode plugin adapter
 ```
 
 ## Conventions
