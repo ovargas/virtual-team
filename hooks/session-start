@@ -38,6 +38,10 @@ if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
 elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
   # Claude Code sets CLAUDE_PLUGIN_ROOT without COPILOT_CLI
   printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+elif [ -n "${PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
+  # Antigravity sets PLUGIN_ROOT and expects protojson injectSteps
+  agy_context="<EXTREMELY_IMPORTANT>\nYou are part of a virtual development team.\n\n**Below is the full content of your 'virtual-team:skill-awareness' skill - your introduction to using skills. In Antigravity, load other skills with 'read_file' on 'skills/<name>/SKILL.md' and apply 'skills/antigravity-host-adaptation.md':**\n\n${skill_awareness_escaped}\n</EXTREMELY_IMPORTANT>"
+  printf '{\n  "injectSteps": [\n    {\n      "systemMessage": {\n        "systemMessage": "%s"\n      }\n    }\n  ]\n}\n' "$agy_context"
 else
   # Copilot CLI (sets COPILOT_CLI=1) or unknown platform — SDK standard format
   printf '{\n  "additionalContext": "%s"\n}\n' "$session_context"
