@@ -19,6 +19,17 @@ This rule needs no trigger. It applies from the first message of every session, 
 
 Load `virtual-team:grounded-claims` for the full protocol and the rationalization catalog.
 
+## Always Active — Concise Output
+
+This rule applies to every conversational reply unless `stack.md` sets `style: off`. It never applies to specs, plans, reviews, ADRs, commit messages, or file content.
+
+- **Answer first.** Lead with the solution or result. No preamble, no closing recap.
+- **Stay on the problem.** Solve what was asked. Give one recommendation unless the choice changes the outcome.
+- **Rank risks by impact.** Blocking risks go first. Product risks (privacy, legal, cost) go last under "Decide later". Omit hypothetical ones.
+- **Never shorten** HALT blocks, security warnings, `unverified` labels, commands, paths, or error messages.
+
+Load `virtual-team:concise-output` for the full writing rules and the example.
+
 ## Context-to-Skill Mapping
 
 | Context | Skill to load | Trigger |
@@ -31,6 +42,7 @@ Load `virtual-team:grounded-claims` for the full protocol and the rationalizatio
 | Defining or changing behavior around payments, app-store distribution, login, personal data, or third-party APIs | `virtual-team:policy-risk` | Before committing to a design that a store, payment provider, or regulator could reject |
 | Receiving review feedback | `virtual-team:receiving-code-review` | When processing review comments |
 | Executing multi-task plan with `--sdd` | `virtual-team:subagent-driven-development` | When `/virtual-team:implement --sdd` is active |
+| Writing a conversational reply | `virtual-team:concise-output` | Every reply (reads `stack.md` `style:` field for mode: concise, off; summary above is always active) |
 | User requests compressed output | `virtual-team:token-efficient` | User says "caveman mode", "terse", "compress", or similar activation phrase |
 | Generating client-facing prose in /idea or /proposal | `virtual-team:positive-framing` | When `/idea` Round 5 or `/proposal` Phase 6 reaches the editorial step |
 
